@@ -1,135 +1,81 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#15191b">
-    <meta name="description" content="Quarterly Creature Caster: Judgement League standings at North Bay Games & Hobbies.">
-    <title>Judgement League | North Bay Games & Hobbies</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <div class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="#" aria-label="North Bay Games and Hobbies Judgement League home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" role="img">
-              <path d="M24 3 43 14v20L24 45 5 34V14L24 3Z" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="m15 17 9-5 9 5-9 5-9-5Zm0 8 9 5 9-5M24 22v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="24" cy="17" r="2" fill="#36adb1"/>
-            </svg>
-          </span>
-          <span class="brand-copy">
-            <strong>NORTH BAY</strong>
-            <span>GAMES &amp; HOBBIES</span>
-          </span>
-        </a>
-        <div class="header-meta">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>CREATURE CASTER: JUDGEMENT</span>
-          <span class="header-divider">/</span>
-          <span class="header-muted">QUARTERLY LEAGUE</span>
-        </div>
-      </header>
-
-      <main>
-        <section class="intro">
-          <div class="intro-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span>THE ARENA IS OPEN</p>
-            <h1>JUDGEMENT<br><span>LEAGUE</span></h1>
-            <p class="intro-description">Three months. One champion. See how the crews stack up.</p>
-          </div>
-          <div class="season-control">
-            <label for="period-select">SELECT PERIOD</label>
-            <div class="select-wrap">
-              <select id="period-select" aria-label="Select league period"></select>
-              <span class="select-chevron" aria-hidden="true">⌄</span>
-            </div>
-            <p id="period-dates" class="period-dates"></p>
-          </div>
-        </section>
-
-        <div class="preview-notice" role="status">
-          <span class="notice-icon" aria-hidden="true">i</span>
-          <span><strong>PREVIEW DATA</strong> — example standings only. Update <code>data.js</code> with your league results.</span>
-        </div>
-
-        <section class="highlights" aria-label="Quarter highlights">
-          <article class="highlight-card champion-card">
-            <div class="highlight-top">
-              <span class="highlight-label">QUARTER CHAMPION</span>
-              <span class="trophy-icon" aria-hidden="true">✦</span>
-            </div>
-            <p class="highlight-name" id="champion-name"></p>
-            <p class="highlight-detail" id="champion-detail"></p>
-            <div class="card-corner" aria-hidden="true"></div>
-          </article>
-          <article class="highlight-card draw-card">
-            <div class="highlight-top">
-              <span class="highlight-label">DRAW PRIZE WINNER</span>
-              <span class="draw-icon" aria-hidden="true">✳</span>
-            </div>
-            <p class="highlight-name" id="draw-winner-name"></p>
-            <p class="highlight-detail" id="draw-winner-detail"></p>
-            <div class="card-corner" aria-hidden="true"></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">PLAYERS</span>
-            <strong id="player-count" class="stat-value"></strong>
-            <span class="stat-foot">IN THE LEAGUE</span>
-            <span class="stat-mark" aria-hidden="true">◈</span>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">MATCHES PLAYED</span>
-            <strong id="match-count" class="stat-value"></strong>
-            <span class="stat-foot">THIS QUARTER</span>
-            <span class="stat-mark" aria-hidden="true">⌁</span>
-          </article>
-        </section>
-
-        <section class="standings-section" aria-labelledby="standings-heading">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span>THE SCOREBOARD</p>
-              <h2 id="standings-heading">League standings</h2>
-            </div>
-            <label class="search-box">
-              <span class="search-icon" aria-hidden="true"></span>
-              <input id="player-search" type="search" placeholder="Find a player..." aria-label="Search players">
-            </label>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col" class="rank-col">RANK</th>
-                  <th scope="col">PLAYER</th>
-                  <th scope="col" id="faction-heading">RACE / TRIBE / GOD</th>
-                  <th scope="col" class="record-col">W — L</th>
-                  <th scope="col" class="winrate-col">WIN RATE</th>
-                  <th scope="col" class="wins-col">WINS</th>
-                </tr>
-              </thead>
-              <tbody id="standings-body"></tbody>
-            </table>
-            <div id="empty-state" class="empty-state" hidden>No players match your search.</div>
-          </div>
-          <div class="table-footer">
-            <span><span class="footer-dot"></span> STANDINGS RESET EVERY QUARTER</span>
-            <span id="results-count"></span>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <span>NORTH BAY GAMES &amp; HOBBIES</span>
-        <span>PLAY HARD. STAY JUDGED.</span>
-      </footer>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Judgement League — Creature Caster Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="brand-group">
+        <div class="brand-logo-wrap"><img src="./assets/logo.jpg" alt="Creature Caster Judgement League Logo" class="brand-logo" /></div>
+        <div><h1 class="brand-title">JUDGEMENT LEAGUE</h1><p class="brand-subtitle">Quarterly Leaderboard, Tickets &amp; Draw Prizes</p></div>
+      </div>
+      <div class="header-controls">
+        <div class="control-group"><label for="quarterSelect" class="control-label">Select Quarter</label><select id="quarterSelect" class="select-quarter"></select></div>
+        <button id="refreshBtn" class="btn-refresh" type="button">&#x21bb; Refresh</button>
+      </div>
+    </header>
+    <div class="sync-bar">
+      <div class="sync-pill"><span id="syncDot" class="sync-dot fallback"></span><span id="syncStatus">Loading data...</span><span id="lastUpdated" style="opacity:0.75;margin-left:6px;"></span></div>
+      <div id="quarterMeta" class="quarter-meta"></div>
     </div>
-    <script src="data.js"></script>
-    <script src="app.js"></script>
-  </body>
+    <section class="kpi-grid">
+      <div class="kpi-card accent-primary"><div class="kpi-label">Games Played</div><div id="kpiGames" class="kpi-value">0</div><div class="kpi-sub">recorded this quarter</div></div>
+      <div class="kpi-card accent-tertiary"><div class="kpi-label">Players Active</div><div id="kpiActive" class="kpi-value">0</div><div id="kpiActiveSub" class="kpi-sub">of 0 on the roster</div></div>
+      <div class="kpi-card accent-secondary"><div class="kpi-label">Tickets Issued</div><div id="kpiTickets" class="kpi-value">0</div><div class="kpi-sub">played + wins + painted heroes</div></div>
+      <div class="kpi-card accent-gradient"><div class="kpi-label">Overall Winner</div><div id="kpiOverallWinner" class="kpi-value">-</div><div id="kpiOverallSub" class="kpi-sub">-</div></div>
+      <div class="kpi-card accent-secondary"><div class="kpi-label">Draw Prize Winner</div><div id="kpiDrawWinner" class="kpi-value">Pending</div><div id="kpiDrawSub" class="kpi-sub">-</div></div>
+    </section>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-standings" type="button">Leaderboard</button>
+      <button class="tab-btn" data-tab="tab-games" type="button">Match History</button>
+      <button class="tab-btn" data-tab="tab-painted" type="button">Painted Heroes</button>
+      <button class="tab-btn" data-tab="tab-analytics" type="button">Analytics</button>
+      <button class="tab-btn" data-tab="tab-roster" type="button">Roster</button>
+    </nav>
+    <section id="tab-standings" class="tab-panel active">
+      <div class="dashboard-grid">
+        <div class="panel-card">
+          <div class="panel-header"><div><h2 id="leaderboardTitle" class="panel-title">LEADERBOARD</h2><p class="panel-subtitle">1 ticket played + 1 win + 1 painted hero (max 1/quarter). Ties: wins, games, name.</p></div><input id="playerSearch" class="search-input" type="search" placeholder="Search player..." /></div>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>Player</th><th class="num-col">Played</th><th class="num-col">Wins</th><th class="num-col">Losses</th><th class="num-col">Win %</th><th class="num-col">W/L</th><th class="num-col">Painted</th><th class="num-col">Tickets</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-header"><div><h2 class="panel-title">QUARTER RESULTS</h2><p class="panel-subtitle">Season history &amp; prize draws</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Quarter</th><th>Status</th><th>Overall</th><th>Draw Prize</th></tr></thead><tbody id="quarterResultsBody"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+    <section id="tab-games" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header"><div><h2 class="panel-title">MATCH HISTORY</h2><p class="panel-subtitle">All recorded games for the selected quarter</p></div><input id="gameSearch" class="search-input" type="search" placeholder="Search player, date..." /></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Quarter</th><th>Player 1</th><th>Player 2</th><th>Winner</th><th>Override</th></tr></thead><tbody id="gamesBody"></tbody></table></div>
+      </div>
+    </section>
+    <section id="tab-painted" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header"><div><h2 class="panel-title">PAINTED HEROES</h2><p class="panel-subtitle">Max 1 painted-hero ticket per player per quarter</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Player</th><th>Hero / Model</th><th>Quarter</th><th class="num-col">Ticket</th></tr></thead><tbody id="paintedBody"></tbody></table></div>
+      </div>
+    </section>
+    <section id="tab-analytics" class="tab-panel">
+      <div class="charts-grid">
+        <div class="panel-card"><div class="panel-header"><div><h2 class="panel-title">TICKETS BREAKDOWN</h2></div></div><div class="chart-box"><canvas id="ticketsChart"></canvas></div></div>
+        <div class="panel-card"><div class="panel-header"><div><h2 class="panel-title">WIN RATE %</h2></div></div><div class="chart-box"><canvas id="winRateChart"></canvas></div></div>
+      </div>
+    </section>
+    <section id="tab-roster" class="tab-panel">
+      <div class="panel-card"><div class="panel-header"><div><h2 class="panel-title">LEAGUE ROSTER</h2></div></div><div id="rosterGrid" class="roster-grid"></div></div>
+    </section>
+    <footer class="footer">Creature Caster — <span>Judgement League</span> Dashboard &bull; GitHub Pages &amp; Google Sheets Apps Script</footer>
+  </div>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
 </html>
