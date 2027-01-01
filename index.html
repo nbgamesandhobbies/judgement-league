@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#15191b">
+    <meta name="description" content="Quarterly Creature Caster: Judgement League standings at North Bay Games & Hobbies.">
+    <title>Judgement League | North Bay Games & Hobbies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="North Bay Games and Hobbies Judgement League home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 3 43 14v20L24 45 5 34V14L24 3Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="m15 17 9-5 9 5-9 5-9-5Zm0 8 9 5 9-5M24 22v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="24" cy="17" r="2" fill="#36adb1"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>NORTH BAY</strong>
+            <span>GAMES &amp; HOBBIES</span>
+          </span>
+        </a>
+        <div class="header-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>CREATURE CASTER: JUDGEMENT</span>
+          <span class="header-divider">/</span>
+          <span class="header-muted">QUARTERLY LEAGUE</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>THE ARENA IS OPEN</p>
+            <h1>JUDGEMENT<br><span>LEAGUE</span></h1>
+            <p class="intro-description">Three months. One champion. See how the crews stack up.</p>
+          </div>
+          <div class="season-control">
+            <label for="period-select">SELECT PERIOD</label>
+            <div class="select-wrap">
+              <select id="period-select" aria-label="Select league period"></select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </div>
+            <p id="period-dates" class="period-dates"></p>
+          </div>
+        </section>
+
+        <div class="preview-notice" role="status">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <span><strong>PREVIEW DATA</strong> — example standings only. Update <code>data.js</code> with your league results.</span>
+        </div>
+
+        <section class="highlights" aria-label="Quarter highlights">
+          <article class="highlight-card champion-card">
+            <div class="highlight-top">
+              <span class="highlight-label">QUARTER CHAMPION</span>
+              <span class="trophy-icon" aria-hidden="true">✦</span>
+            </div>
+            <p class="highlight-name" id="champion-name"></p>
+            <p class="highlight-detail" id="champion-detail"></p>
+            <div class="card-corner" aria-hidden="true"></div>
+          </article>
+          <article class="highlight-card draw-card">
+            <div class="highlight-top">
+              <span class="highlight-label">DRAW PRIZE WINNER</span>
+              <span class="draw-icon" aria-hidden="true">✳</span>
+            </div>
+            <p class="highlight-name" id="draw-winner-name"></p>
+            <p class="highlight-detail" id="draw-winner-detail"></p>
+            <div class="card-corner" aria-hidden="true"></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">PLAYERS</span>
+            <strong id="player-count" class="stat-value"></strong>
+            <span class="stat-foot">IN THE LEAGUE</span>
+            <span class="stat-mark" aria-hidden="true">◈</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">MATCHES PLAYED</span>
+            <strong id="match-count" class="stat-value"></strong>
+            <span class="stat-foot">THIS QUARTER</span>
+            <span class="stat-mark" aria-hidden="true">⌁</span>
+          </article>
+        </section>
+
+        <section class="standings-section" aria-labelledby="standings-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>THE SCOREBOARD</p>
+              <h2 id="standings-heading">League standings</h2>
+            </div>
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="player-search" type="search" placeholder="Find a player..." aria-label="Search players">
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" class="rank-col">RANK</th>
+                  <th scope="col">PLAYER</th>
+                  <th scope="col" id="faction-heading">RACE / TRIBE / GOD</th>
+                  <th scope="col" class="record-col">W — L</th>
+                  <th scope="col" class="winrate-col">WIN RATE</th>
+                  <th scope="col" class="wins-col">WINS</th>
+                </tr>
+              </thead>
+              <tbody id="standings-body"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" hidden>No players match your search.</div>
+          </div>
+          <div class="table-footer">
+            <span><span class="footer-dot"></span> STANDINGS RESET EVERY QUARTER</span>
+            <span id="results-count"></span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>NORTH BAY GAMES &amp; HOBBIES</span>
+        <span>PLAY HARD. STAY JUDGED.</span>
+      </footer>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
